@@ -322,7 +322,7 @@ export default function NashikDestinationPage() {
 
                     <div className="relative h-[360px] overflow-hidden rounded-3xl shadow-lg md:h-[420px]">
                         <Image
-                            src="/images/gallery/nashik.webp"
+                            src="/images/gallery/Nashik.webp"
                             alt="Panoramic view of Nashik city and hills"
                             fill
                             className="object-cover transition-transform duration-700 hover:scale-105"

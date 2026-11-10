@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 const galleryImages = [
   {
-    src: "/images/gallery/nashik.webp",
+    src: "/images/gallery/Nashik.webp",
     alt: "Nashik Godavari river and temples",
     title: "Nashik Darshan",
     location: "Nashik, Maharashtra",

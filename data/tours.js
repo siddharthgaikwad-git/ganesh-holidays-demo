@@ -80,10 +80,10 @@ export const tours = [
     category: "Spiritual",
     duration: "12–14 Hours",
     price: "₹4,999",
-    image: "/images/nashik+shirdi.webp",
+    image: "/images/Nashik+Shirdi.webp",
 
     images: [
-      "/images/nashik+shirdi.webp",
+      "/images/Nashik+Shirdi.webp",
       "/images/ramkund.webp",
       "/images/shirdi-1.webp",
       "/images/trimbakeshwar-jyotirlinga.webp",
@@ -117,10 +117,10 @@ export const tours = [
     category: "Full Day",
     duration: "7–8 Hours",
     price: "₹2,999",
-    image: "/images/trimbak+anjaneri.webp",
+    image: "/images/Trimbak+Anjaneri.webp",
 
     images: [
-      "/images/trimbak+anjaneri.webp",
+      "/images/Trimbak+Anjaneri.webp",
       "/images/anjaneri-2.webp",
       "/images/brahmgiri.webp",
       "/images/nashik-darshan2.webp",
