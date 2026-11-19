@@ -134,7 +134,7 @@ Please share available cabs, tour packages, and best pricing.`;
 
             {/* Top: badge, heading, copy. Takes the free space and centres itself in it. */}
             <div className="flex flex-1 items-center">
-                <div className="mx-auto w-full max-w-7xl px-5 py-8 md:px-8 md:py-10">
+                <div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-10 md:px-8 md:py-10">
                     <div className="max-w-2xl lg:max-w-3xl xl:max-w-4xl">
                         <span className="inline-flex rounded-full border border-white/25 bg-white/15 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-md md:text-sm">
                             Nashik&apos;s Trusted Travel Partner

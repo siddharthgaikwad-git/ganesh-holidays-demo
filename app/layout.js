@@ -4,7 +4,7 @@ import CallNowButton from "@/components/layout/CallNowButton";
 import "./globals.css";
 
 // Tuza khara domain ithe taak
-const SITE_URL = "https://yatrago.in";
+const SITE_URL = "https://yatrago.siddharthgaikwad.workers.dev";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
