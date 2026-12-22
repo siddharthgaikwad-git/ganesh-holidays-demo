@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -45,7 +44,7 @@ function ChevronRight() {
 }
 
 const focusRing =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5141C8] focus-visible:ring-offset-2";
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8E1F4F] focus-visible:ring-offset-2";
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -56,14 +55,14 @@ export default function Navbar() {
     const toggleRef = useRef(null);
 
     const whatsappLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-        "Hello YatraGo, I want to enquire about a tour."
+        "Hello Ganesh Holidays, I want to enquire about the Gujarat Darshan tour."
     )}`;
 
     const isActive = (href) =>
         href === "/" ? pathname === "/" : pathname.startsWith(href);
 
     const isHome = pathname === "/";
-    const isTransparent = isHome && !scrolled && !menuOpen;
+   const isTransparent = false;
 
     // Scroll detection
     useEffect(() => {
@@ -124,14 +123,13 @@ export default function Navbar() {
 
     return (
         <header
-            className={`top-0 z-50 w-full ${
-                isHome ? "fixed" : "sticky"
-            }`}
+            className={`top-0 z-50 w-full ${isHome ? "fixed" : "sticky"
+                }`}
         >
             {/* Skip link */}
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-[#101936] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-[#3F3F44] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
             >
                 Skip to content
             </a>
@@ -140,20 +138,18 @@ export default function Navbar() {
             <div
                 aria-hidden="true"
                 onClick={() => setMenuOpen(false)}
-                className={`fixed inset-0 z-0 bg-[#101936]/40 backdrop-blur-[2px] transition-opacity duration-300 motion-reduce:transition-none md:hidden ${
-                    menuOpen
-                        ? "opacity-100"
-                        : "pointer-events-none opacity-0"
-                }`}
+                className={`fixed inset-0 z-0 bg-[#3F3F44]/40 backdrop-blur-[2px] transition-opacity duration-300 motion-reduce:transition-none md:hidden ${menuOpen
+                    ? "opacity-100"
+                    : "pointer-events-none opacity-0"
+                    }`}
             />
 
             {/* Top navigation bar */}
             <div
-                className={`relative z-20 border-b transition-all duration-300 ${
-                    isTransparent
-                        ? "border-transparent bg-transparent shadow-none"
-                        : "border-slate-200 bg-white/90 shadow-[0_8px_24px_-16px_rgba(16,25,54,0.35)] backdrop-blur-xl"
-                }`}
+                className={`relative z-20 border-b transition-all duration-300 ${isTransparent
+                    ? "border-transparent bg-transparent shadow-none"
+                    : "border-slate-200 bg-white/90 shadow-[0_8px_24px_-16px_rgba(63,63,68,0.35)] backdrop-blur-xl"
+                    }`}
             >
                 <nav
                     aria-label="Main navigation"
@@ -162,45 +158,17 @@ export default function Navbar() {
                     {/* Brand */}
                     <Link
                         href="/"
-                        className={`group flex shrink-0 items-center gap-2.5 rounded-xl ${focusRing}`}
-                        aria-label="YatraGo Home"
+                        className={`flex shrink-0 items-center rounded-xl ${isTransparent ? "bg-white px-2 py-1" : ""} ${focusRing}`}
+                        aria-label="Ganesh Holidays Home"
                     >
-                        <div className="relative flex h-11 w-11 items-center justify-center">
-                            <div className="absolute inset-0 transition-transform duration-300 motion-safe:group-hover:rotate-6" />
-
-                            <Image
-                                src="/icon.svg"
-                                alt="YatraGo icon"
-                                width={32}
-                                height={32}
-                                priority
-                                unoptimized
-                                className="relative h-10 w-10"
-                            />
-                        </div>
-
-                        <div className="leading-none">
-                            <span
-                                className={`block text-[23px] font-extrabold tracking-tight ${
-                                    isTransparent
-                                        ? "text-white"
-                                        : "text-[#5141C8]"
-                                }`}
-                            >
-                                Yatra
-                                <span className="text-[#FF8500]">Go</span>
-                            </span>
-
-                            <span
-                                className={`mt-1.5 block text-[11px] font-semibold tracking-[0.12em] ${
-                                    isTransparent
-                                        ? "text-white/75"
-                                        : "text-slate-600"
-                                }`}
-                            >
-                                NASHIK TOURS &amp; CABS
-                            </span>
-                        </div>
+                        <Image
+                            src="/images/ganesh-holidays-logo.png"
+                            alt="Ganesh Holidays"
+                            width={600}
+                            height={171}
+                            priority
+                            className="h-11 w-auto object-contain sm:h-14"
+                        />
                     </Link>
 
                     {/* Desktop navigation */}
@@ -215,25 +183,23 @@ export default function Navbar() {
                                         aria-current={
                                             active ? "page" : undefined
                                         }
-                                        className={`group relative block rounded-lg px-4 py-2 text-base font-semibold transition-colors duration-200 ${focusRing} ${
-                                            active
-                                                ? isTransparent
-                                                    ? "text-[#FF8500]"
-                                                    : "text-[#5141C8]"
-                                                : isTransparent
-                                                  ? "text-white/90 hover:text-white"
-                                                  : "text-slate-600 hover:text-[#101936]"
-                                        }`}
+                                        className={`group relative block rounded-lg px-4 py-2 text-base font-semibold transition-colors duration-200 ${focusRing} ${active
+                                            ? isTransparent
+                                                ? "text-[#C8405F]"
+                                                : "text-[#8E1F4F]"
+                                            : isTransparent
+                                                ? "text-white/90 hover:text-white"
+                                                : "text-slate-600 hover:text-[#3F3F44]"
+                                            }`}
                                     >
                                         {link.name}
 
                                         <span
                                             aria-hidden="true"
-                                            className={`absolute inset-x-4 bottom-0.5 h-0.5 origin-left rounded-full bg-[#FF8500] transition-transform duration-300 motion-reduce:transition-none ${
-                                                active
-                                                    ? "scale-x-100"
-                                                    : "scale-x-0 group-hover:scale-x-100"
-                                            }`}
+                                            className={`absolute inset-x-4 bottom-0.5 h-0.5 origin-left rounded-full bg-[#C8405F] transition-transform duration-300 motion-reduce:transition-none ${active
+                                                ? "scale-x-100"
+                                                : "scale-x-0 group-hover:scale-x-100"
+                                                }`}
                                         />
                                     </Link>
                                 </li>
@@ -248,7 +214,7 @@ export default function Navbar() {
                             href={whatsappLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`hidden items-center gap-2 rounded-full bg-[#FF8500] px-5 py-2.5 text-sm font-bold text-[#101936] shadow-[0_4px_14px_rgba(255,133,0,0.25)] transition-all duration-200 hover:bg-[#FF9A26] motion-safe:hover:-translate-y-0.5 md:inline-flex ${focusRing}`}
+                            className={`hidden items-center gap-2 rounded-full bg-[#0F7A43] px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(15,122,67,0.25)] transition-all duration-200 hover:bg-[#096B3A] motion-safe:hover:-translate-y-0.5 md:inline-flex ${focusRing}`}
                         >
                             <WhatsAppIcon className="h-[18px] w-[18px]" />
                             Plan Your Trip
@@ -259,11 +225,10 @@ export default function Navbar() {
                             ref={toggleRef}
                             type="button"
                             onClick={() => setMenuOpen((prev) => !prev)}
-                            className={`relative flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-300 md:hidden ${focusRing} ${
-                                isTransparent
-                                    ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
-                                    : "border-slate-200 bg-white text-[#101936] hover:bg-slate-50"
-                            }`}
+                            className={`relative flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-300 md:hidden ${focusRing} ${isTransparent
+                                ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
+                                : "border-slate-200 bg-white text-[#3F3F44] hover:bg-slate-50"
+                                }`}
                             aria-label={
                                 menuOpen
                                     ? "Close navigation menu"
@@ -277,27 +242,24 @@ export default function Navbar() {
                                 aria-hidden="true"
                             >
                                 <span
-                                    className={`absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${
-                                        menuOpen
-                                            ? "translate-y-[7px] rotate-45"
-                                            : ""
-                                    }`}
+                                    className={`absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${menuOpen
+                                        ? "translate-y-[7px] rotate-45"
+                                        : ""
+                                        }`}
                                 />
 
                                 <span
-                                    className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 motion-reduce:transition-none ${
-                                        menuOpen
-                                            ? "opacity-0"
-                                            : "opacity-100"
-                                    }`}
+                                    className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 motion-reduce:transition-none ${menuOpen
+                                        ? "opacity-0"
+                                        : "opacity-100"
+                                        }`}
                                 />
 
                                 <span
-                                    className={`absolute left-0 top-[14px] h-0.5 w-5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${
-                                        menuOpen
-                                            ? "-translate-y-[7px] -rotate-45"
-                                            : ""
-                                    }`}
+                                    className={`absolute left-0 top-[14px] h-0.5 w-5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${menuOpen
+                                        ? "-translate-y-[7px] -rotate-45"
+                                        : ""
+                                        }`}
                                 />
                             </span>
                         </button>
@@ -309,13 +271,12 @@ export default function Navbar() {
             <nav
                 id="mobile-navigation"
                 aria-label="Mobile navigation"
-                className={`absolute inset-x-0 top-full z-10 px-3 pt-2 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden ${
-                    menuOpen
-                        ? "visible translate-y-0 opacity-100"
-                        : "pointer-events-none invisible -translate-y-3 opacity-0"
-                }`}
+                className={`absolute inset-x-0 top-full z-10 px-3 pt-2 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden ${menuOpen
+                    ? "visible translate-y-0 opacity-100"
+                    : "pointer-events-none invisible -translate-y-3 opacity-0"
+                    }`}
             >
-                <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-[#101936]/20 sm:mr-0">
+                <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-[#3F3F44]/20 sm:mr-0">
                     <ul className="flex flex-col">
                         {navLinks.map((link, i) => {
                             const active = isActive(link.href);
@@ -323,11 +284,10 @@ export default function Navbar() {
                             return (
                                 <li
                                     key={link.name}
-                                    className={`transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
-                                        menuOpen
-                                            ? "translate-y-0 opacity-100"
-                                            : "translate-y-2 opacity-0"
-                                    }`}
+                                    className={`transition-[opacity,transform] duration-300 motion-reduce:transition-none ${menuOpen
+                                        ? "translate-y-0 opacity-100"
+                                        : "translate-y-2 opacity-0"
+                                        }`}
                                     style={{
                                         transitionDelay: menuOpen
                                             ? `${80 + i * 50}ms`
@@ -340,18 +300,17 @@ export default function Navbar() {
                                         aria-current={
                                             active ? "page" : undefined
                                         }
-                                        className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${focusRing} ${
-                                            active
-                                                ? "bg-[#F1EFFF] text-[#5141C8]"
-                                                : "text-slate-700 hover:bg-slate-50 hover:text-[#101936]"
-                                        }`}
+                                        className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${focusRing} ${active
+                                            ? "bg-[#FBEFF3] text-[#8E1F4F]"
+                                            : "text-slate-700 hover:bg-slate-50 hover:text-[#3F3F44]"
+                                            }`}
                                     >
                                         {link.name}
 
                                         <span
                                             className={
                                                 active
-                                                    ? "text-[#5141C8]"
+                                                    ? "text-[#8E1F4F]"
                                                     : "text-slate-400"
                                             }
                                         >
@@ -365,11 +324,10 @@ export default function Navbar() {
 
                     {/* Mobile WhatsApp CTA */}
                     <div
-                        className={`mt-2 border-t border-slate-100 p-2 pt-3 transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
-                            menuOpen
-                                ? "translate-y-0 opacity-100"
-                                : "translate-y-2 opacity-0"
-                        }`}
+                        className={`mt-2 border-t border-slate-100 p-2 pt-3 transition-[opacity,transform] duration-300 motion-reduce:transition-none ${menuOpen
+                            ? "translate-y-0 opacity-100"
+                            : "translate-y-2 opacity-0"
+                            }`}
                         style={{
                             transitionDelay: menuOpen
                                 ? `${80 + navLinks.length * 50}ms`
@@ -381,7 +339,7 @@ export default function Navbar() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => setMenuOpen(false)}
-                            className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-3.5 text-base font-bold text-[#101936] transition-colors hover:bg-[#FF9A26] ${focusRing}`}
+                            className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F7A43] px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#096B3A] ${focusRing}`}
                         >
                             <WhatsAppIcon />
                             Plan Your Trip on WhatsApp

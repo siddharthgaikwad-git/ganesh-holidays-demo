@@ -5,15 +5,15 @@ import { contact } from "@/lib/contact";
 import CopyrightYear from "@/components/layout/CopyrightYear";
 import Image from "next/image";
 
-const popularTours = [
-    { name: "Nashik Darshan", href: "/tours/nashik-darshan" },
-    { name: "Trimbakeshwar Darshan", href: "/tours/trimbakeshwar-darshan" },
-    { name: "Nashik + Shirdi", href: "/tours/nashik-shirdi" },
-    { name: "Trimbak + Anjaneri", href: "/tours/trimbak-anjaneri" },
+const quickLinks = [
+    { name: "Home", href: "/" },
+    { name: "Gujarat Darshan", href: "/#gujarat-darshan" },
+    { name: "Tour Highlights", href: "/#highlights" },
+    { name: "Contact Us", href: "/#contact" },
 ];
 
 const whatsappMessage =
-    "Hi, I want to enquire about your tours and cab services.";
+    "Hello Ganesh Holidays, I want to enquire about the Gujarat Darshan tour.";
 
 const whatsappLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
     whatsappMessage
@@ -36,36 +36,26 @@ function WhatsAppIcon({ size = 20 }) {
 
 export default function Footer() {
     return (
-        <footer className="relative overflow-hidden bg-[#101936] text-white">
-            {/* Decorative Background */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#5141C8]/10 blur-3xl"
-            />
+        <footer className="relative overflow-hidden bg-[#3F3F44] text-white">
 
             <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-16 lg:px-10">
                 <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+
                     {/* Brand */}
                     <div>
-                        <Link href="/" className="inline-flex items-center gap-2.5">
+                        <Link href="/" className="inline-flex items-center bg-white px-2 py-1 rounded-lg">
                             <Image
-                                src="/icon.svg"
-                                alt="icon"
-                                width={32}
-                                height={32}
-                                priority
-                                unoptimized
-                                className="relative h-10 w-10"
+                                src="/images/ganesh-holidays-logo.png"
+                                alt="Ganesh Holidays"
+                                width={240}
+                                height={80}
+                                className="h-14 w-auto object-contain"
                             />
-
-                            <span className="text-2xl font-extrabold tracking-tight ">
-                                Yatra<span className="text-[#FF8500]">Go</span>
-                            </span>
                         </Link>
 
-                        <p className="mt-5 max-w-xs text-sm leading-7 text-white/60">
-                            Explore Nashik, Trimbakeshwar and nearby destinations with
-                            comfortable tours and reliable cab services.
+                        <p className="mt-5 max-w-xs text-sm leading-7 text-white/70">
+                            Explore Gujarat with Ganesh Holidays. Enjoy a memorable
+                            journey with comfortable travel and a well-planned tour.
                         </p>
 
                         {/* WhatsApp Button */}
@@ -73,11 +63,11 @@ export default function Footer() {
                             href={whatsappLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="Enquire about YatraGo tours and cab services on WhatsApp"
-                            className="mt-6 inline-flex items-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1DA851] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            aria-label="Enquire about Gujarat Darshan on WhatsApp"
+                            className="mt-6 inline-flex items-center gap-2.5 rounded-xl bg-[#0F7A43] px-5 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#096B3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                             <WhatsAppIcon size={19} />
-                            Plan Your Trip
+                            Enquire on WhatsApp
                         </a>
                     </div>
 
@@ -87,133 +77,104 @@ export default function Footer() {
                             Quick Links
                         </h3>
 
-                        <ul className="mt-5 space-y-3.5 text-sm text-white/60">
-                            <li>
-                                <Link
-                                    href="/"
-                                    className="transition-colors hover:text-[#FF8500]"
-                                >
-                                    Home
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    href="/tours"
-                                    className="transition-colors hover:text-[#FF8500]"
-                                >
-                                    All Tours
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link
-                                    href="/contact"
-                                    className="transition-colors hover:text-[#FF8500]"
-                                >
-                                    Contact Us
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Popular Tours */}
-                    <div>
-                        <h3 className="text-sm font-bold tracking-wide text-white">
-                            Popular Tours
-                        </h3>
-
-                        <ul className="mt-5 space-y-3.5 text-sm text-white/60">
-                            {popularTours.map((tour) => (
-                                <li key={tour.href}>
+                        <ul className="mt-5 space-y-3.5 text-sm text-white/70">
+                            {quickLinks.map((link) => (
+                                <li key={link.href}>
                                     <Link
-                                        href={tour.href}
-                                        className="group inline-flex items-center gap-1 transition-colors hover:text-[#FF8500]"
+                                        href={link.href}
+                                        className="transition-colors hover:text-[#C8405F]"
                                     >
-                                        {tour.name}
-
-                                        <ArrowUpRight
-                                            size={13}
-                                            className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                                        />
+                                        {link.name}
                                     </Link>
                                 </li>
                             ))}
                         </ul>
                     </div>
 
-                    {/* Contact */}
+                    {/* Tour Information */}
                     <div>
+                        <h3 className="text-sm font-bold tracking-wide text-white">
+                            Gujarat Darshan
+                        </h3>
+
+                        <ul className="mt-5 space-y-3.5 text-sm text-white/70">
+                            <li>Explore Gujarat</li>
+                            <li>Tour Highlights</li>
+                            <li>Travel Information</li>
+                            <li>Tour Enquiry</li>
+                        </ul>
+                    </div>
+
+                    {/* Contact */}
+                    <div id="contact">
                         <h3 className="text-sm font-bold tracking-wide text-white">
                             Get in Touch
                         </h3>
 
-                        <ul className="mt-5 space-y-4 text-sm text-white/60">
+                        <ul className="mt-5 space-y-4 text-sm text-white/70">
                             <li className="flex items-start gap-3">
                                 <MapPin
                                     size={18}
-                                    className="mt-0.5 shrink-0 text-[#FF8500]"
+                                    className="mt-0.5 shrink-0 text-[#C8405F]"
                                 />
-
-                                <span>Nashik, Maharashtra, India</span>
+                                <span>{contact.address}</span>
                             </li>
 
                             <li className="flex items-center gap-3">
-                                <Phone size={18} className="shrink-0 text-[#FF8500]" />
-
+                                <Phone
+                                    size={18}
+                                    className="shrink-0 text-[#C8405F]"
+                                />
                                 <a
                                     href={`tel:+${contact.phone}`}
-                                    className="break-all transition-colors hover:text-[#FF8500]"
+                                    className="break-all transition-colors hover:text-[#C8405F]"
                                 >
                                     +{contact.phone}
                                 </a>
                             </li>
 
-                            <li className="flex items-start gap-3">
-                                <Mail
-                                    size={18}
-                                    className="mt-0.5 shrink-0 text-[#FF8500]"
-                                />
-
-                                <a
-                                    href={`mailto:${contact.email}`}
-                                    className="break-all transition-colors hover:text-[#FF8500]"
-                                >
-                                    {contact.email}
-                                </a>
-                            </li>
+                            {contact.email && (
+                                <li className="flex items-start gap-3">
+                                    <Mail
+                                        size={18}
+                                        className="mt-0.5 shrink-0 text-[#C8405F]"
+                                    />
+                                    <a
+                                        href={`mailto:${contact.email}`}
+                                        className="break-all transition-colors hover:text-[#C8405F]"
+                                    >
+                                        {contact.email}
+                                    </a>
+                                </li>
+                            )}
                         </ul>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-12 border-t border-white/10 pt-6 md:mt-14">
-                    <div className="grid grid-cols-1 gap-4 text-center text-xs text-white/45 md:grid-cols-3 md:items-center">
+                <div className="mt-12 border-t border-white/15 pt-6 md:mt-14">
+                    <div className="grid grid-cols-1 gap-4 text-center text-xs text-white/55 md:grid-cols-3 md:items-center">
 
-                        {/* Copyright - Left */}
                         <p className="md:text-left">
-                            © <CopyrightYear /> YatraGo. All rights reserved.
+                            © <CopyrightYear /> Ganesh Holidays. All rights reserved.
                         </p>
 
-                        {/* Developer Credit - Center */}
-                        <p className="inline-flex items-center justify-center gap-1.5 font-medium tracking-wide text-white/60">
+                        <p className="inline-flex items-center justify-center gap-1.5 font-medium tracking-wide text-white/70">
                             Demo website by
-
                             <a
                                 href="https://siddharthgaikwad.vercel.app/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[#FF8500] transition-colors hover:text-[#FFB15C]"
+                                className="inline-flex items-center gap-1 text-[#C8405F] transition-colors hover:text-white"
                             >
                                 Siddharth Gaikwad
                                 <ArrowUpRight size={14} />
                             </a>
                         </p>
 
-                        {/* Tagline - Right */}
                         <p className="font-medium tracking-wide md:text-right">
-                            Discover more.
-                            <span className="text-[#FF8500]"> Travel better.</span>
+                            Explore Gujarat.
+                            <span className="text-[#C8405F]"> Travel with comfort.</span>
                         </p>
 
                     </div>

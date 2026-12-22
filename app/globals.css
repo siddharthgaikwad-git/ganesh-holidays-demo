@@ -1,22 +1,32 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ganesh Holidays Brand Colors */
+  --background: #FFFFFF;
+  --foreground: #3F3F44;
+
+  --brand-maroon: #8E1F4F;
+  --brand-pink: #C8405F;
+  --brand-light-pink: #FBEFF3;
+
+  --color-whatsapp: #0F7A43;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand-maroon);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-light: var(--brand-light-pink);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {

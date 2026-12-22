@@ -1,40 +1,42 @@
+
 import { Suspense } from "react";
 import Navbar from "@/components/layout/Navbar";
 import CallNowButton from "@/components/layout/CallNowButton";
 import "./globals.css";
 
-// Tuza khara domain ithe taak
-const SITE_URL = "https://yatrago.siddharthgaikwad.workers.dev";
+const SITE_URL = "https://ganesh-holidays-demo.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "YatraGo | Nashik Tours & Cabs, Trimbakeshwar & Shirdi",
-    template: "%s | YatraGo",
+    default: "Ganesh Holidays | Gujarat Darshan Tour",
+    template: "%s | Ganesh Holidays",
   },
 
   description:
-    "Book Nashik, Trimbakeshwar and Shirdi spiritual tours and cab services with YatraGo. Easy enquiry on WhatsApp.",
+    "Explore Gujarat Darshan with Ganesh Holidays. Discover beautiful destinations with a comfortable and memorable travel experience. Enquire on WhatsApp.",
 
   openGraph: {
-    title: "YatraGo | Nashik Tours & Cabs",
+    title: "Ganesh Holidays | Gujarat Darshan Tour",
     description:
-      "Spiritual tours and cab services in Nashik, Trimbakeshwar and Shirdi.",
-    siteName: "YatraGo",
+      "Explore Gujarat with Ganesh Holidays. Enquire today for your Gujarat Darshan tour.",
+    siteName: "Ganesh Holidays",
     locale: "en_IN",
     type: "website",
-    // image app/opengraph-image.jpg war'un apoap yeil
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "YatraGo | Nashik Tours & Cabs",
+    title: "Ganesh Holidays | Gujarat Darshan",
     description:
-      "Spiritual tours and cab services in Nashik, Trimbakeshwar and Shirdi.",
+      "Explore Gujarat Darshan with Ganesh Holidays.",
   },
 
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport = {
