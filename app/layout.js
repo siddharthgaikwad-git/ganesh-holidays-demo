@@ -4,7 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import CallNowButton from "@/components/layout/CallNowButton";
 import "./globals.css";
 
-const SITE_URL = "https://ganesh-holidays-demo.vercel.app";
+const SITE_URL = "https://ganesh-holidays-demo.siddharthgaikwad.workers.dev";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
